@@ -53,17 +53,13 @@ export async function getPost(slug: string) {
 
 async function getAllPosts(dir: string) {
   let mdxFiles = getMDXFiles(dir);
-  return Promise.all(
+  const posts = await Promise.all(
     mdxFiles.map(async (file) => {
       let slug = path.basename(file, path.extname(file));
-      let { metadata, source } = await getPost(slug);
-      return {
-        metadata,
-        slug,
-        source,
-      };
+      return getPost(slug);
     }),
   );
+  return posts.filter((post): post is NonNullable<typeof post> => post !== null);
 }
 
 export async function getBlogPosts() {
