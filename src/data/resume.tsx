@@ -91,8 +91,8 @@ I like technology- its as a way of thinking, building and understanding the worl
   education: [
     {
       school: "Westcliff University",
-      href: "https://www.westcliff.edu/",
       degree: "Bachelor's of Science, Computer Science (BSCS)",
+      description: "Major in AI",
       logoUrl: "/westclif.png",
       start: "2025",
       end: "2028",

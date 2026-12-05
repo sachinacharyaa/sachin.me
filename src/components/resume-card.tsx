@@ -32,9 +32,9 @@ export const ResumeCard = ({
   const [isExpanded, setIsExpanded] = React.useState(false);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
-    if (description) {
+    if (description || !href) {
       e.preventDefault();
-      setIsExpanded(!isExpanded);
+      if (description) setIsExpanded(!isExpanded);
     }
   };
 
