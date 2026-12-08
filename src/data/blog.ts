@@ -38,6 +38,14 @@ export async function markdownToHTML(markdown: string) {
   return p.toString();
 }
 
+function countWords(markdown: string) {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[#*_>`]/g, " ");
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
 export async function getPost(slug: string) {
   const filePath = path.join("content", `${slug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
@@ -48,6 +56,7 @@ export async function getPost(slug: string) {
     source: content,
     metadata,
     slug,
+    wordCount: countWords(rawContent),
   };
 }
 

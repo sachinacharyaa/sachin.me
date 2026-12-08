@@ -101,6 +101,10 @@ export default async function Blog({
         className="prose font-sans dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
+      <footer className="mt-10 flex items-center justify-between gap-4 border-t pt-4 font-sans text-sm text-neutral-600 dark:text-neutral-400 max-w-[650px]">
+        <p>Written by {DATA.name}</p>
+        <p>{post.wordCount.toLocaleString("en-US")} words</p>
+      </footer>
     </section>
   );
 }

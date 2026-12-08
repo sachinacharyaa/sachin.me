@@ -19,7 +19,7 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["Georgia", "Times New Roman", "Times", "serif"],
+        sans: ["Times New Roman", "Times", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
