@@ -36,7 +36,7 @@ export default async function BlogPage() {
               rel="noopener noreferrer"
             >
               <div className="w-full flex flex-col">
-                <p className="font-sans tracking-tight transition-colors hover:text-blue-500">
+                <p className="tracking-tight transition-colors hover:text-blue-500">
                   {post.metadata.title}
                 </p>
                 <PublishedDate date={post.metadata.publishedAt} />

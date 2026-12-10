@@ -2,16 +2,7 @@ import { PublishedDate } from "@/components/published-date";
 import { getBlogPosts, getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
-import { Spectral } from "next/font/google";
 import { notFound } from "next/navigation";
-
-const spectral = Spectral({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  fallback: ["serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI"],
-});
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -100,17 +91,17 @@ export default async function Blog({
           }),
         }}
       />
-      <h1 className="title font-sans font-medium text-2xl tracking-tighter max-w-[650px]">
+      <h1 className="title font-medium text-2xl tracking-tighter max-w-[650px]">
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-8 text-sm max-w-[650px]">
         <PublishedDate date={post.metadata.publishedAt} />
       </div>
       <article
-        className={`${spectral.className} blog-content prose dark:prose-invert`}
+        className="blog-content prose dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
-      <footer className="mt-10 flex items-center justify-between gap-4 border-t pt-4 font-sans text-sm text-neutral-600 dark:text-neutral-400 max-w-[650px]">
+      <footer className="mt-10 flex items-center justify-between gap-4 border-t pt-4 text-sm text-neutral-600 dark:text-neutral-400 max-w-[650px]">
         <p>Written by {DATA.name}</p>
         <p>{post.wordCount.toLocaleString("en-US")} words</p>
       </footer>

@@ -14,7 +14,7 @@ export function PublishedDate({ date }: { date: string }) {
     <time
       dateTime={date}
       suppressHydrationWarning
-      className="font-sans text-sm text-neutral-600 dark:text-neutral-400"
+      className="text-sm text-neutral-600 dark:text-neutral-400"
     >
       {label}
     </time>
