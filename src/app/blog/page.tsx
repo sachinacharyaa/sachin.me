@@ -32,9 +32,13 @@ export default async function BlogPage() {
             <Link
               className="flex flex-col space-y-1 mb-4"
               href={`/blog/${post.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <div className="w-full flex flex-col">
-                <p className="font-sans tracking-tight">{post.metadata.title}</p>
+                <p className="font-sans tracking-tight transition-colors hover:text-blue-500">
+                  {post.metadata.title}
+                </p>
                 <PublishedDate date={post.metadata.publishedAt} />
               </div>
             </Link>

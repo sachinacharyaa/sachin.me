@@ -142,3 +142,12 @@ code[data-line-numbers-max-digits="2"] > [data-line]::before {
 code[data-line-numbers-max-digits="3"] > [data-line]::before {
   width: 3rem;
 }
+
+.blog-content.prose {
+  font-size: 17px;
+  color: color(display-p3 0.212 0.216 0.216);
+}
+
+.dark .blog-content.prose {
+  color: hsl(0 0% 93%);
+}

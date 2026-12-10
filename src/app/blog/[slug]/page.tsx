@@ -2,7 +2,16 @@ import { PublishedDate } from "@/components/published-date";
 import { getBlogPosts, getPost } from "@/data/blog";
 import { DATA } from "@/data/resume";
 import type { Metadata } from "next";
+import { Spectral } from "next/font/google";
 import { notFound } from "next/navigation";
+
+const spectral = Spectral({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  fallback: ["serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI"],
+});
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -98,7 +107,7 @@ export default async function Blog({
         <PublishedDate date={post.metadata.publishedAt} />
       </div>
       <article
-        className="prose font-sans dark:prose-invert"
+        className={`${spectral.className} blog-content prose dark:prose-invert`}
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
       <footer className="mt-10 flex items-center justify-between gap-4 border-t pt-4 font-sans text-sm text-neutral-600 dark:text-neutral-400 max-w-[650px]">
