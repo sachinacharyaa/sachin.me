@@ -24,6 +24,18 @@ export async function markdownToHTML(markdown: string) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(() => (tree: any) => {
+      const visit = (node: any) => {
+        if (node.tagName === "p" && node.children?.length === 1 && node.children[0].type === "text") {
+          const text = node.children[0].value.trim();
+          if (text === "σ(r_θ(x, y_w) − r_θ(x, y_l))" || text === "β D_KL(π | π_ref)") {
+            node.properties = { ...(node.properties || {}), className: ["blog-equation"] };
+          }
+        }
+        node.children?.forEach(visit);
+      };
+      visit(tree);
+    })
     .use(rehypePrettyCode, {
       // https://rehype-pretty.pages.dev/#usage
       theme: {

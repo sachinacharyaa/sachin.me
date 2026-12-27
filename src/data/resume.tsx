@@ -90,12 +90,12 @@ I like technology- its as a way of thinking, building and understanding the worl
   ],
   education: [
     {
-      school: "Westcliff University",
+      school: "King's College",
       degree: "Bachelor's of Science, Computer Science (BSCS)",
       description: "Major in AI",
-      logoUrl: "/westclif.png",
+      logoUrl: "/kings-college.png",
       start: "2025",
-      end: "2028",
+      end: "Present",
     },
     // {
     //   company: "Nvidia",
