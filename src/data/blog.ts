@@ -13,6 +13,7 @@ type Metadata = {
   publishedAt: string;
   summary: string;
   image?: string;
+  hidden?: boolean;
 };
 
 function getMDXFiles(dir: string) {
@@ -80,7 +81,10 @@ async function getAllPosts(dir: string) {
       return getPost(slug);
     }),
   );
-  return posts.filter((post): post is NonNullable<typeof post> => post !== null);
+  return posts.filter(
+    (post): post is NonNullable<typeof post> =>
+      post !== null && !post.metadata.hidden
+  );
 }
 
 export async function getBlogPosts() {

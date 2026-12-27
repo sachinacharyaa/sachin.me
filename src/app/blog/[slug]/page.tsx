@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata | undefined> {
   let post = await getPost(params.slug);
 
-  if (!post) {
+  if (!post || post.metadata.hidden) {
     return;
   }
 
@@ -63,7 +63,7 @@ export default async function Blog({
 }) {
   let post = await getPost(params.slug);
 
-  if (!post) {
+  if (!post || post.metadata.hidden) {
     notFound();
   }
 
