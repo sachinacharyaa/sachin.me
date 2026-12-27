@@ -151,3 +151,10 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
 .dark .blog-content.prose {
   color: hsl(0 0% 93%);
 }
+
+.blog-content.prose img {
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 0.5rem;
+}
